@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title> MusicMorpher: Music Morphing via Style Tokens</title>
+<title>MusicMorpher: Music Morphing via Style Tokens</title>
+<meta name="description" content="MusicMorpher smoothly morphs one piece of music into another, staying on the beat, using learned style tokens. Demo video and listening examples.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="canonical" href="https://music-morpher.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://music-morpher.github.io/">
+<meta property="og:title" content="MusicMorpher: Music Morphing via Style Tokens">
+<meta property="og:description" content="MusicMorpher smoothly morphs one piece of music into another, staying on the beat, using learned style tokens. Demo video and listening examples.">
+<meta property="og:image" content="https://music-morpher.github.io/assets/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MusicMorpher: Music Morphing via Style Tokens">
+<meta name="twitter:description" content="MusicMorpher smoothly morphs one piece of music into another, staying on the beat, using learned style tokens. Demo video and listening examples.">
+<meta name="twitter:image" content="https://music-morpher.github.io/assets/social-preview.jpg">
 <style>
   :root {
     --ink: #1a1a1a;
@@ -21,9 +35,37 @@
     color: var(--ink); background: var(--bg); margin: 0; line-height: 1.6;
   }
   .page { max-width: 1680px; margin: 0 auto; padding: 3rem clamp(1rem, 4vw, 3.5rem) 5rem; }
-  header.hero { text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 2rem; margin-bottom: 2.5rem; }
-  h1 { font-size: 2.4rem; margin: 0 0 .3rem; letter-spacing: -0.01em; }
-  .subtitle { font-size: 1.1rem; color: var(--muted); margin: 0 0 1rem; }
+  header.hero {
+    text-align: center; padding: 1rem 0 2.2rem; margin-bottom: 2.5rem; position: relative;
+  }
+  header.hero::after {  /* Left-to-Right accent rule, echoing the morph colours */
+    content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: min(520px, 70%); height: 3px; border-radius: 3px;
+    background: linear-gradient(90deg, var(--left), var(--right));
+  }
+  h1 {
+    font-size: clamp(1.7rem, 3.1vw, 2.55rem); margin: 0 0 1.1rem; letter-spacing: -0.015em; line-height: 1.2;
+  }
+  h1 .brand {
+    background: linear-gradient(90deg, var(--left), var(--right)); -webkit-background-clip: text;
+    background-clip: text; color: transparent;
+  }
+  .authors { font-size: 1.12rem; margin: 0 0 .4rem; line-height: 1.7; }
+  .authors span { white-space: nowrap; }
+  .authors a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: color .15s, border-color .15s; }
+  .authors a:hover { color: var(--right); border-bottom-color: var(--right); }
+  @media (min-width: 980px) { h1, .authors { white-space: nowrap; } }
+  .authors sup, .affil sup, .footnote sup { font-size: .68em; }
+  .affil { font-size: .98rem; color: #555; margin: 0 0 .2rem; }
+  .affil span { margin: 0 .7rem; white-space: nowrap; }
+  .footnote { font-size: .82rem; color: var(--muted); margin: 0 0 1.8rem; }
+  .demo-video { max-width: 960px; margin: 0 auto 1.6rem; }
+  .demo-video video { display: block; width: 100%; border-radius: 12px; background: #000;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, .16), 0 2px 6px rgba(0, 0, 0, .08); }
+  .demo-video figcaption { font-size: .88rem; color: var(--muted); margin-top: .6rem; }
+  .prose { max-width: 980px; margin-left: auto; margin-right: auto; }
+  .prose.lead { text-align: justify; hyphens: auto; }
+  h2.section.prose { margin-left: auto; margin-right: auto; }
   nav { font-size: .95rem; }
   nav a, .lead a { color: var(--right); text-decoration: none; }
   nav a { margin: 0 .5rem; }
@@ -160,27 +202,66 @@
     background: var(--soft); padding: .8rem 1rem; margin: -1rem 0 1rem; font-size: .98rem;
   }
   .callout a { color: var(--right); }
+  .tagline { font-size: 1.12rem; color: #444; font-style: italic; margin: 0 auto 1.3rem; max-width: 760px; }
+  .links { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.8rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .45rem; padding: .5rem 1.15rem; border-radius: 999px;
+    background: var(--ink); color: #fff; text-decoration: none; font-family: -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif; font-size: .9rem; font-weight: 600; letter-spacing: .01em;
+    transition: transform .12s, box-shadow .15s, background .15s; border: 0; cursor: pointer;
+  }
+  .btn svg { width: 1.05em; height: 1.05em; flex: none; }
+  .btn:hover { transform: translateY(-1px); background: #333; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); }
+  .btn.disabled { background: #e9ebef; color: #888; cursor: default; pointer-events: none; }
+  .btn.disabled small { font-weight: 500; opacity: .85; }
+  .wide-text { max-width: 980px; margin-left: auto; margin-right: auto; }
+  h2.section.wide-text { margin-left: auto; margin-right: auto; }
+  .bibtex { position: relative; }
+  .bibtex pre {
+    margin: 0; padding: 1.1rem 1.2rem; background: var(--soft); border: 1px solid var(--line); border-radius: 10px;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: .86rem; line-height: 1.55;
+    overflow-x: auto; color: #222;
+  }
+  .copy-btn {
+    position: absolute; top: .6rem; right: .6rem; padding: .3rem .75rem; font-size: .78rem; border-radius: 6px;
+    border: 1px solid var(--line); background: #fff; color: #444; cursor: pointer;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .copy-btn:hover { border-color: var(--right); color: var(--right); }
   footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .85rem; }
+  footer p { margin: .3rem auto; max-width: 980px; }
+  footer a { color: var(--right); }
   @media (max-width: 560px) { .endpoints { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <div class="page">
   <header class="hero">
-    <h1>MusicMorpher</h1>
-    <p class="subtitle">Music Morphing via Style Tokens</p>
-    <nav><a href="#abstract">Abstract</a> &middot; <a href="#method">Method</a> &middot; <a href="#examples">Examples</a></nav>
+    <h1><span class="brand">MusicMorpher</span>: Music Morphing via Style Tokens</h1>
+    <p class="authors">
+      <span><a href="https://jmahajan117.github.io/">Jay Mahajan</a><sup>1*</sup>,</span> <span><a href="https://sites.google.com/view/dongjun-kim">Dongjun Kim</a><sup>2</sup>,</span> <span><a href="https://gzhu06.github.io/">Ge Zhu</a><sup>2</sup>,</span>
+      <span><a href="https://research.adobe.com/person/juan-pablo-caceres/">Juan-Pablo Caceres</a><sup>2</sup>,</span> <span><a href="https://alexander-schwing.de/">Alex Schwing</a><sup>1</sup>,</span> <span>&amp; <a href="https://njb.github.io/">Nicholas J. Bryan</a><sup>2</sup></span>
+    </p>
+    <p class="affil"><span><sup>1</sup>University of Illinois Urbana-Champaign</span> <span><sup>2</sup>Adobe Research</span></p>
+    <p class="footnote"><sup>*</sup>Work done during an internship at Adobe Research.</p>
+    <div class="links">
+      <span class="btn disabled" title="The paper link will be added when it is public"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>Paper <small>(coming soon)</small></span>
+      <a class="btn" href="#video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Video</a>
+      <a class="btn" href="#examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>Examples</a>
+      <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>BibTeX</a>
+    </div>
+    <p class="tagline">Smoothly morph one song into another &mdash; on the beat, with a dial for how much.</p>
+    <figure class="demo-video" id="video">
+      <video controls preload="metadata" playsinline poster="video/musicmorpher-demo-poster.jpg">
+        <source src="video/musicmorpher-demo.mp4" type="video/mp4">
+        Your browser does not support embedded video. <a href="video/musicmorpher-demo.mp4">Download the demo video</a>.
+      </video>
+      <figcaption>Demo video (2 min, with sound)</figcaption>
+    </figure>
   </header>
 
-  <div class="callout">
-    <strong>New for the rebuttal:</strong> in addition to our original cherry-picked examples, the
-    <a href="#examples">Examples</a> section now includes morphs on real music, randomly drawn
-    (non-cherry-picked) pairs, swapped endpoints, ablations, and baselines (FreeMorph, naive crossfade,
-    MorphFader).
-  </div>
-
-  <h2 class="section" id="abstract">Abstract</h2>
-  <p class="lead">
+  <h2 class="section prose" id="abstract">Abstract</h2>
+  <p class="lead prose">
     Continuous-strength instruction editing lets users specify what to change and by how much. Such methods
     provide this control for images, but remain underdeveloped for music because they require source-target
     examples or morph paths for supervision, which are hard to obtain. Image-based Kontinuous Kontext derives
@@ -198,19 +279,8 @@
     analyses explain prior methods&rsquo; inconsistent results.
   </p>
 
-  <h2 class="section" id="method">Method</h2>
-  <p class="lead">
-    MusicMorpher separates a song&rsquo;s style &mdash; its performance, instrumentation, and mix character
-    &mdash; from its structure, and interpolates each independently. A single per-song style token is injected
-    via AdaLN modulation and blended between two songs with spherical interpolation (slerp); each song&rsquo;s
-    structural content is separately captured by inverting its latent to noise and slerp-interpolating the
-    inverted noise trajectories. The two endpoints are also tempo- and beat-aligned before style-token
-    computation, so the resulting morph path does not fight two competing rhythmic pulses. Full details,
-    baselines, and quantitative comparisons are in the paper.
-  </p>
-
-  <h2 class="section" id="examples">Examples</h2>
-  <div class="notation">
+  <h2 class="section wide-text" id="examples">Examples</h2>
+  <div class="notation wide-text">
     <strong>Notation.</strong> Throughout this page, <code class="w">&lambda;</code> is the interpolation weight
     toward <span style="color:var(--right);font-weight:600">Right</span>:
     <code class="w">&lambda; = 0</code> is <span style="color:var(--left);font-weight:600">Left</span> and
@@ -224,9 +294,24 @@
   </div>
   <div id="exp-root" class="exp-panel"></div>
 
-  <footer>MusicMorpher &middot; 32 s clips &middot; &ldquo;Real music&rdquo; examples use recordings and captions
-    from the <a href="https://zenodo.org/records/10072001">Song Describer Dataset</a> (captions CC BY-SA 4.0;
-    audio from MTG-Jamendo under per-track Creative Commons / Art Libre licenses, credited with each example).</footer>
+  <h2 class="section wide-text" id="bibtex">BibTeX</h2>
+  <div class="bibtex wide-text">
+    <button class="copy-btn" type="button" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(() => { this.textContent = 'Copied'; setTimeout(() => this.textContent = 'Copy', 1500); })">Copy</button>
+    <pre><code>@misc{mahajan2026musicmorpher,
+  title  = {MusicMorpher: Music Morphing via Style Tokens},
+  author = {Mahajan, Jay and Kim, Dongjun and Zhu, Ge and Caceres, Juan-Pablo and
+            Schwing, Alex and Bryan, Nicholas J.},
+  year   = {2026},
+  url    = {https://music-morpher.github.io/}
+}</code></pre>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 the authors &middot; MusicMorpher &middot; 32 s clips</p>
+    <p>&ldquo;Real music&rdquo; examples use recordings and captions from the
+      <a href="https://zenodo.org/records/10072001">Song Describer Dataset</a> (captions CC BY-SA 4.0; audio from
+      MTG-Jamendo under per-track Creative Commons / Art Libre licenses, credited with each example).</p>
+  </footer>
 </div>
 
 <script src="vendor/wavesurfer/wavesurfer-8.1.0.min.js"></script>
@@ -357,7 +442,7 @@ VIEWS.push({
 });
 VIEWS.unshift({
   key: "cherry-picked", group: "Paper examples", tab: "Cherry-picked", label: "Example",
-  blurb: "Our original examples from the submission",
+  blurb: "Our original examples from the paper",
   title: "Examples (Cherry-Picked)",
   desc: `Each example morphs between two source songs, <span style="color:var(--left);font-weight:600">Left</span>
     and <span style="color:var(--right);font-weight:600">Right</span>, each generated from the text prompt shown
@@ -377,7 +462,7 @@ VIEWS.unshift({
 });
 
 const GROUP_DESC = {
-  "Paper examples": "As shown in the submission",
+  "Paper examples": "As shown in the paper",
   "Generalization": "MusicMorpher beyond the cherry-picked set",
   "Ablations": "MusicMorpher with one component removed",
   "Baselines": "Prior methods on the same pairs",
