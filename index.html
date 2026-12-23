@@ -245,7 +245,7 @@
     <p class="affil"><span><sup>1</sup>University of Illinois Urbana-Champaign</span> <span><sup>2</sup>Adobe Research</span></p>
     <p class="footnote"><sup>*</sup>Work done during an internship at Adobe Research.</p>
     <div class="links">
-      <span class="btn disabled" title="The paper link will be added when it is public"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>Paper <small>(coming soon)</small></span>
+      <a class="btn" href="https://arxiv.org/pdf/2612.35949"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>Paper</a>
       <a class="btn" href="#video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Video</a>
       <a class="btn" href="#examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>Examples</a>
       <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>BibTeX</a>
@@ -272,7 +272,7 @@
     instruction-conditioned morph paths between a source and target. We do so by learning a per-song style
     token, applying it via modulation rather than attention, and interpolating it continuously. At inference, we
     tempo- and beat-align songs before style-token computation to prevent rhythmic discontinuities. We compare
-    MusicMorpher against SDEdit, RF-Inversion, FreeMorph, and FlowMorph on morph quality and smoothness,
+    MusicMorpher against SDEdit, RF-Inversion, FreeMorph, FlowMorph and MorphFader on morph quality and smoothness,
     introducing trajectory-level measures absent from prior single-sample metrics. Results show our method
     produces higher-quality, smoother morphs, and, without supervised instruct-edit training, extends to
     continuous-strength semantic edits reaching quality-alignment trade-offs beyond baseline sweeps; our
